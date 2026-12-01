@@ -57,39 +57,6 @@ app.use(session({
 }));
 
 
-// PERMANENT ENGINEER IP SECURITY
-
-const ALLOWED_ENGINEER_IPS = new Set([
-    "223.185.42.103"
-]);
-
-app.use("/engineer", (req, res, next) => {
-
-    let clientIP = req.ip || "";
-
-    // Normalize IPv4 address
-    clientIP = clientIP.replace(/^::ffff:/, "");
-
-    console.log("ENGINEER ACCESS IP:", clientIP);
-
-    if (ALLOWED_ENGINEER_IPS.has(clientIP)) {
-        return next();
-    }
-
-    return res.status(403).send(`
-        <html>
-        <head>
-            <title>Access Denied</title>
-        </head>
-        <body style="text-align:center; padding:50px; font-family:Arial;">
-            <h2>Access Denied</h2>
-            <p>Engineer Dashboard is accessible only from Snapshot Computer shop Wi-Fi.</p>
-        </body>
-        </html>
-    `);
-
-});
-
 // STATIC FILES
 app.use(express.static(path.join(__dirname, "public")));
 
